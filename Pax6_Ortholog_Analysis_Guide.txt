@@ -1,0 +1,170 @@
+Pax6 Ortholog Analysis Strategy and Interpretation
+
+Research Question
+
+Can Pax6 orthologs be identified in Cubozoa (box jellyfish) and other early-diverging metazoans, and what does this tell us about the evolution of visual systems?
+
+Recommended Analysis Pipeline
+
+1. Identify Candidate Orthogroups
+
+Start with known Pax6 sequences:
+
+- Human PAX6 (NP_000271)
+- Drosophila eyeless (Pax6 homolog)
+- Octopus vulgaris Pax6 (if available)
+- Other mollusk Pax6 genes
+
+Look for the orthogroup containing these sequences.
+
+Questions to address:
+
+- Are Cubozoan sequences present in the same orthogroup?
+- Are they absent altogether?
+- Are they clustering with other Pax-family genes (Pax2/5/8, Pax3/7, etc.)?
+
+2. Validate Orthology with Phylogenetics
+
+OrthoFinder is a strong starting point, but orthogroups alone do not prove orthology.
+
+Build a phylogenetic tree:
+
+1. Extract all sequences from the Pax6-containing orthogroup.
+2. Align using:
+   - MAFFT
+   - Clustal Omega
+3. Trim alignments using:
+   - trimAl
+4. Infer a phylogenetic tree using:
+   - IQ-TREE
+   - RAxML
+   - FastTree (for rapid screening)
+
+A strong conclusion requires demonstrating that:
+
+- The Cubozoan sequence clusters within the Pax6 clade.
+- Bootstrap support is reasonably high (>70%, ideally >90%).
+
+3. Check Conserved Domains
+
+Pax6 is a well-characterized transcription factor.
+
+Expected domains:
+
+- Paired Domain (PD)
+- Homeobox Domain (HD)
+- PST-rich activation region (usually present)
+
+Run:
+
+- InterProScan
+- HMMER/Pfam
+- NCBI CD-Search
+
+If the candidate sequence lacks one of the major Pax6 domains, it may not represent a true Pax6 ortholog.
+
+4. Calculate Sequence Similarity
+
+Perform BLASTP searches against:
+
+- Human Pax6
+- Octopus Pax6
+- Drosophila Eyeless
+
+Record the following information:
+
+Species | Identity (%) | Coverage (%) | E-value
+
+For ancient evolutionary comparisons:
+
+- 30–40% identity across most of the protein can still be biologically meaningful.
+- Coverage is often more informative than raw sequence identity.
+
+5. Examine Gene Loss vs. Sequence Divergence
+
+If no Cubozoan Pax6 is identified, consider two alternative hypotheses.
+
+Hypothesis 1: True Gene Loss
+
+Evidence:
+
+- Pax6 is present in closely related taxa.
+- The gene is absent from well-assembled Cubozoan genomes.
+
+Hypothesis 2: Extreme Sequence Divergence
+
+Evidence:
+
+- Remote homology detected by HMMER.
+- Conserved Paired and Homeobox domains remain present.
+- Weak but significant BLAST hits are detected.
+
+Recommended Figures
+
+Figure 1: Species Phylogeny
+
+Include:
+
+- Bilateria
+- Cnidaria
+- Cubozoa
+- Cephalopods
+
+Highlight sampled species.
+
+Figure 2: Pax Family Phylogenetic Tree
+
+This will likely serve as the primary evidence supporting orthology.
+
+Figure 3: Domain Architecture Comparison
+
+Example:
+
+Human Pax6
+[PD]------[HD]-------------[PST]
+
+Octopus Pax6
+[PD]------[HD]-------------[PST]
+
+Cubozoa Candidate
+[PD]------[HD]-----------?
+
+Table 1: BLAST Similarity Metrics
+
+Summarize identity, coverage, and E-values for all candidate sequences.
+
+Statistical and Comparative Support
+
+If multiple species are being analyzed:
+
+- Count Pax6 presence/absence across species.
+- Perform orthogroup occupancy analyses.
+- Conduct ancestral state reconstruction in R using:
+  - ape
+  - phytools
+
+These approaches can support conclusions such as:
+
+“Pax6 was likely present in the common ancestor of Cnidaria and Bilateria.”
+
+Examples of Conclusions
+
+If Pax6 Is Found
+
+A candidate Pax6 ortholog was identified in the analyzed Cubozoan species. The sequence clustered within the Pax6 clade in phylogenetic analyses and retained the diagnostic Paired and Homeobox domains. These findings suggest that the genetic mechanisms underlying eye development originated prior to the divergence of Cnidaria and Bilateria and were subsequently conserved across hundreds of millions of years of evolution.
+
+If Pax6 Is Not Found
+
+No definitive Pax6 ortholog was recovered from the analyzed Cubozoan genomes. While this may indicate lineage-specific loss, the possibility of extensive sequence divergence cannot be excluded. Additional analyses using profile-based homology searches and broader taxonomic sampling are required to determine whether Pax6 is truly absent in Cubozoa.
+
+If a Divergent Pax Gene Is Found
+
+Although a canonical Pax6 ortholog was not identified, several Pax-family genes with conserved paired-domain architecture were recovered. This suggests that Cubozoan visual development may involve highly divergent Pax-family regulators that have evolved independently from canonical bilaterian Pax6 pathways.
+
+Recommended Evidence Hierarchy
+
+The strongest evidence hierarchy is:
+
+OrthoFinder Orthogroup → Domain Analysis → Phylogenetic Tree → Comparative Genomics → Evolutionary Interpretation
+
+Among these, phylogenetic placement and domain conservation provide the most persuasive evidence for defending evolutionary conclusions regarding Pax6 orthology.

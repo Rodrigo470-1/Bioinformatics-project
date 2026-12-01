@@ -1,0 +1,225 @@
+================================================================================
+ORTHOLOG DISCOVERY GUIDE: DISTANT EVOLUTIONARY COMPARISONS
+Target Clades: Humans (Vertebrates), Cephalopods (Molluscs), Cubozoans (Cnidarians)
+================================================================================
+
+1. GENERAL BEST PRACTICES FOR DEEP EVOLUTIONARY DISTANCES
+--------------------------------------------------------------------------------
+* Use protein (amino acid) sequences:
+  Amino acid sequences evolve much slower than DNA sequences and preserve
+  functional signals across hundreds of millions of years. Over deep timescales,
+  nucleotide sequences saturate with silent mutations.
+
+* Include intermediate "bridge" species:
+  Adding 3 to 5 species that sit phylogenetically between your three target
+  organisms breaks up long evolutionary branches and significantly improves
+  orthology detection accuracy.
+
+* Focus on conserved domains:
+  Distant orthologs often lose sequence similarity in flexible linker regions
+  while keeping strict conservation in their core functional or catalytic domains.
+
+* Expect many-to-many relationships:
+  Across deep splits (such as vertebrates, insects/molluscs, and cnidarians),
+  lineage-specific gene duplications and losses mean a single gene in one
+  species often corresponds to multiple co-orthologs in another.
+
+
+2. RECOMMENDED TOOLS BY SCOPE
+--------------------------------------------------------------------------------
+[Whole-Proteome Comparison] (You have FASTA proteomes for all species)
+* Tools: OrthoFinder, OMA
+* Why it works: Uses gene tree inference and species-tree reconciliation rather
+  than simple sequence similarity thresholds, preventing false positives from
+  gene duplication.
+
+[Pre-Computed Database Lookup] (Your species are already sequenced/annotated)
+* Tools: OrthoDB, eggNOG
+* Why it works: Lets you filter by specific taxonomic nodes (e.g., Metazoa or
+  Eukaryota) to view pre-calculated orthologous groups at that exact split.
+
+[Single Gene or Protein Family] (You are tracking one specific gene)
+* Tools: HMMER, PSI-BLAST
+* Why it works: Builds a statistical profile of conserved positions across known
+  homologs, detecting remote homologies that standard BLAST misses.
+
+
+3. STEP-BY-STEP WORKFLOW FOR DE NOVO PROTEOMES
+--------------------------------------------------------------------------------
+1. Clean your proteomes:
+   Filter each species' FASTA file to keep only the longest protein isoform per
+   gene so alternative splicing does not create artificial paralog clusters.
+
+2. Add outgroup and bridge proteomes:
+   Download reference proteomes (e.g., from UniProt) for a few intermediate
+   taxa and one distant outgroup to help root the gene trees.
+
+3. Run OrthoFinder with sensitive search settings:
+   Execute OrthoFinder using DIAMOND in ultra-sensitive mode (-S diamond_ultra_sens)
+   and enable multiple sequence alignment tree inference (-M msa) for maximum
+   accuracy over deep divergence.
+
+4. Verify with domain architecture:
+   Check your candidate orthologs against InterPro to confirm that all three
+   proteins share the same core functional domains.
+
+
+4. SPECIFIC CHALLENGES: HUMANS vs. CEPHALOPODS vs. CUBOZOANS
+--------------------------------------------------------------------------------
+Finding orthologs across humans, cephalopods, and cubozoans is moderately
+challenging due to three main biological and technical hurdles:
+
+* Extreme evolutionary depth (600+ million years):
+  Cnidarians (cubozoans) diverged from bilaterians (humans and cephalopods) over
+  600 million years ago during the Ediacaran period. Primary amino acid
+  sequences outside core catalytic sites have heavily diverged.
+
+* Complex paralog explosions:
+  Both vertebrates and cephalopods experienced major gene family expansions and
+  large-scale duplications (two rounds of whole-genome duplication in early
+  vertebrates; massive neural gene expansions in coleoid cephalopods). This
+  frequently turns a 1-to-1 search into a many-to-many co-ortholog puzzle.
+
+* Limited cubozoan genomic resources:
+  Compared to model organisms like humans, box jellyfish (Cubozoa) have fewer
+  chromosome-level reference genomes. Some assemblies rely on transcriptomes,
+  which can introduce fragmented sequences or missing genes.
+
+
+5. TARGETED STRATEGIES FOR THIS SPECIFIC COMPARISON
+--------------------------------------------------------------------------------
+* Anchor at the Metazoa node:
+  If your genes are in public databases like OrthoDB or eggNOG, set your
+  taxonomic filter specifically to Metazoa. This groups all descendants of the
+  common animal ancestor into single orthologous clusters.
+
+* Add strategic "bridge" and outgroup species:
+  Do not run an orthology pipeline with just these three taxa. Include reference
+  proteomes from slower-evolving relatives to bridge long branches:
+  - Cnidaria bridge: Nematostella vectensis (starlet sea anemone) or Hydra vulgaris
+  - Mollusc bridge: Lottia gigantea (owl limpet) or Crassostrea gigas (Pacific oyster)
+  - Deuterostome bridge: Branchiostoma floridae (amphioxus/lancelet)
+  - Outgroup (for rooting): Amphimedon queenslandica (sponge) or Monosiga brevicollis
+
+* Use structure-based searches for ultra-divergent genes:
+  Protein 3D structure evolves much slower than amino acid sequence. If sequence
+  tools miss a cubozoan homolog, use Foldseek to search AlphaFold-predicted
+  structures across humans, cephalopods, and cnidarians.
+
+* Check microsynteny for tough cases:
+  Small blocks of neighboring genes (microsynteny) sometimes stay linked on
+  chromosomes even when sequence similarity drops very low.
+
+
+6. EXPECTED SUCCESS RATES BY GENE TYPE
+--------------------------------------------------------------------------------
+* Core housekeeping and signaling genes (Easy to Moderate):
+  Genes involved in transcription, cell cycle, basic metabolism, and major
+  developmental pathways (like Wnt, Hox, or opsins) are well conserved and
+  relatively straightforward to track across all three groups.
+
+* Lineage-specific or rapidly evolving genes (Hard):
+  Immune receptors, venom toxins (in cubozoans), and novel neural genes (in
+  humans and cephalopods) evolve rapidly and often lack true 1-to-1 orthologs
+  across the cnidarian-bilaterian divide.
+
+
+7. COMMAND-LINE SCRIPTS & PIPELINE TEMPLATES
+--------------------------------------------------------------------------------
+Below are ready-to-use bash commands for running the complete OrthoFinder
+pipeline, cleaning FASTA inputs, and verifying distant hits with HMMER.
+
+--- STEP A: Organize Directory & Clean FASTA Headers ---
+Put all primary isoform proteome FASTA files (.faa) into one folder. Include
+your 3 target species plus the bridge species and outgroup:
+
+  mkdir -p ~/ortholog_project/proteomes
+  cd ~/ortholog_project
+
+  # Example files inside ./proteomes/:
+  #   Homo_sapiens.faa               (Target: Human)
+  #   Octopus_bimaculoides.faa       (Target: Cephalopod)
+  #   Alatina_alata.faa              (Target: Cubozoan)
+  #   Branchiostoma_floridae.faa     (Bridge: Deuterostome)
+  #   Lottia_gigantea.faa            (Bridge: Mollusc)
+  #   Nematostella_vectensis.faa     (Bridge: Cnidarian)
+  #   Amphimedon_queenslandica.faa   (Outgroup: Sponge)
+
+  # Optional: If using OrthoFinder's built-in primary transcript filter script
+  # (useful for Ensembl/NCBI proteomes to remove alternative splice isoforms):
+  for f in proteomes/*.faa; do
+      python3 primary_transcript.py "$f"
+  done
+  # Output will be placed in proteomes/primary_transcripts/
+
+--- STEP B: Run OrthoFinder (Deep-Divergence Settings) ---
+Use -S diamond_ultra_sens for maximum sensitivity across 600+ Myr divergence,
+and -M msa to infer full multiple sequence alignments and maximum-likelihood
+gene trees instead of fast distance trees. Adjust -t (threads) to your CPU:
+
+  orthofinder \
+      -f proteomes/primary_transcripts \
+      -S diamond_ultra_sens \
+      -M msa \
+      -A mafft \
+      -T fasttree \
+      -t 16 \
+      -a 4 \
+      -o orthofinder_results
+
+  # Flag breakdown:
+  # -f : Input directory containing one protein FASTA per species
+  # -S diamond_ultra_sens : Highest sensitivity sequence search for distant homologs
+  # -M msa : Infers multiple sequence alignments for accurate phylogenetic gene trees
+  # -A mafft : Uses MAFFT for multiple sequence alignment
+  # -T fasttree : Uses FastTree for rapid ML tree inference (or use 'iqtree' for max rigor)
+  # -t 16 : Number of parallel threads for sequence search (adjust to your machine)
+  # -a 4 : Number of parallel threads for tree inference
+
+  # Optional: Provide a known species tree (-s) to improve gene-tree rooting
+  # and duplication/orthology reconciliation across deep splits:
+  # Create a Newick file named species_tree.nwk:
+  # (Amphimedon_queenslandica,((Nematostella_vectensis,Alatina_alata),((Lottia_gigantea,Octopus_bimaculoides),(Branchiostoma_floridae,Homo_sapiens))));
+
+  orthofinder \
+      -f proteomes/primary_transcripts \
+      -S diamond_ultra_sens \
+      -M msa \
+      -s species_tree.nwk \
+      -t 16 \
+      -o orthofinder_results_rooted
+
+--- STEP C: Parse Key Output Files ---
+Once OrthoFinder finishes, check the Results_<Date> directory:
+
+  # 1. Orthogroups/Orthogroups.tsv
+  #    Lists every orthogroup (OG0000001, etc.) and all member genes per species.
+  # 2. Phylogenetic_Hierarchical_Orthogroups/N0.tsv
+  #    Root-level hierarchical orthogroups (most accurate for deep Metazoa splits).
+  # 3. Orthologues/Orthologues_Homo_sapiens/
+  #    Pairwise 1-to-1, 1-to-many, and many-to-many ortholog tables between
+  #    Homo sapiens and every other species in your run.
+
+  # Quick bash command to filter N0.tsv for orthogroups present in ALL 3 target species
+  # (assuming columns are ordered alphabetically by filename):
+  awk -F'\t' 'NR==1 || ($2 != "" && $5 != "" && $8 != "")' \
+      orthofinder_results/Results_*/Phylogenetic_Hierarchical_Orthogroups/N0.tsv \
+      > shared_metazoan_orthogroups.tsv
+
+--- STEP D: Backup Profile Search with HMMER (For Ultra-Divergent Genes) ---
+If OrthoFinder misses a specific cubozoan gene due to extreme divergence or a
+fragmented transcriptome, build an HMM profile from your bilaterian/cnidarian
+orthogroup alignment and search the cubozoan proteome directly:
+
+  # 1. Build a profile HMM from an OrthoFinder Multiple Sequence Alignment
+  hmmbuild target_gene.hmm \
+      orthofinder_results/Results_*/MultipleSequenceAlignments/OG0001234.fa
+
+  # 2. Search the cubozoan proteome with permissive E-value threshold (1e-5)
+  hmmsearch --tblout cubozoan_hmmer_hits.txt -E 1e-5 \
+      target_gene.hmm \
+      proteomes/Alatina_alata.faa
+
+  # 3. View top hits
+  grep -v "^#" cubozoan_hmmer_hits.txt | head -n 20
+================================================================================

@@ -1,0 +1,104 @@
+Camera-Eye Convergent Evolution Project Notes
+
+Main Research Question
+----------------------
+To what extent has convergent evolution of camera eyes in humans, octopuses, and cubozoans occurred through reuse of the same genes versus independent recruitment of different genes performing similar biological functions?
+
+Core Hypothesis
+---------------
+Do independent camera-eye lineages converge on the same genes, or do they converge only on the same biological pathways and functions?
+
+Related Research Questions
+--------------------------
+1. Are there orthologous genes associated with camera-eye evolution across all three lineages?
+2. Do different genes contribute to eye evolution while participating in the same pathways?
+3. Which developmental gene networks are repeatedly recruited during camera-eye evolution?
+4. Is convergence strongest at the level of gene sequence, gene expression, or pathway function?
+5. Are there common signatures of positive selection in vision-related genes across the three lineages?
+
+What GWAS Within Each Lineage Could Provide
+-------------------------------------------
+Running GWAS separately within humans, octopuses, and cubozoans could identify genomic regions associated with eye-related traits.
+
+Potential Outcomes:
+
+1. Identification of candidate genes for eye traits within each lineage.
+
+Example:
+- Human: PAX6, CRYAA, RHO
+- Octopus: Gene X, Gene Y, PAX6 homolog
+- Cubozoan: Gene Z, Gene W, PAX6-like gene
+
+2. Testing gene-level convergence.
+If the same orthologous genes are associated with eye traits across multiple lineages, this would suggest repeated recruitment of the same genes.
+
+3. Testing pathway-level convergence.
+Different genes may be associated with eye traits in different species, yet belong to the same biological pathways such as:
+- Retinal development
+- Lens formation
+- Phototransduction
+
+4. Detecting evolutionary constraints.
+- Same genes repeatedly used: suggests strong developmental constraints.
+- Different genes used: suggests multiple evolutionary routes toward camera-eye evolution.
+
+5. Prioritizing genes for positive-selection analyses.
+Workflow:
+- Perform GWAS.
+- Collect significant genes.
+- Conduct positive selection analyses (e.g., dN/dS).
+- Determine whether eye-associated genes show adaptive evolution.
+
+Important Limitation of GWAS
+----------------------------
+GWAS requires:
+- Many individuals.
+- Genetic variation among individuals.
+- Measured phenotypes.
+
+If only one or a few reference genomes are available, GWAS is not possible. Comparative genomics would be the more appropriate approach.
+
+Can GWAS Be Done Using NCBI Data?
+---------------------------------
+Possibly, but it depends on data availability.
+
+Humans:
+- Many published GWAS datasets already exist.
+- Eye-related traits have been extensively studied.
+
+Octopuses:
+- Reference genomes and transcriptomes exist.
+- Population-level genotype and phenotype datasets suitable for GWAS are much rarer.
+
+Cubozoans:
+- Genome assemblies and transcriptomic resources may be available.
+- GWAS-ready datasets are likely very limited.
+
+Recommended Alternative Approach
+--------------------------------
+Comparative genomics may be more feasible than GWAS for this project.
+
+Suggested workflow:
+1. Identify eye-related genes in each lineage.
+2. Infer orthologous relationships among genes.
+3. Compare:
+   - Shared genes
+   - Shared pathways
+   - Gene family expansions
+   - Signatures of positive selection
+4. Incorporate eye-tissue transcriptomic data when available.
+
+Project Framework
+-----------------
+Title:
+Comparative Genomic Analysis of Convergent Camera-Eye Evolution in Vertebrates, Cephalopods, and Cubozoans
+
+Hypothesis 1:
+The same orthologous genes have been repeatedly recruited during camera-eye evolution.
+
+Hypothesis 2:
+Different genes have been recruited, but the same developmental and phototransduction pathways are enriched across lineages.
+
+Overall Expectation
+-------------------
+Because humans, octopuses, and cubozoans are distantly related, pathway-level convergence may be more common than gene-level convergence. A notable exception may be highly conserved developmental regulators such as PAX6.
