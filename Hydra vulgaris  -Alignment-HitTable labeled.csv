@@ -1,4 +1,4 @@
-Homo sapiens reference seq.,Lottia gigantea best blast against reference seq.,% identity,Alignment length,Mismatches,Gap opens,Query start, Query end,Sequence start,Sequence end,E value,Max Score,% positive
+Homo sapiens reference seq.,Hydra Vulgaris best blast against reference seq.,% identity,Alignment length,Mismatches,Gap opens,Query start, Query end,Sequence start,Sequence end,E value,Max Score,% positive
 NP_001355823.1,XP_065652206.1,55.67,194,63,5,7,193,15,192,1.65E-56,198,68.04
 NP_001355823.1,BAA36344.2,55.67,194,63,5,7,193,15,192,1.65E-56,198,68.04
 NP_001355823.1,XP_002155904.1,55.67,194,63,5,7,193,15,192,1.68E-56,198,68.04
